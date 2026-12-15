@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087b3d"><title>RAKIB AGRI MARKET</title>
+<style>
+:root{--g:#087b3d;--d:#064d2a;--bg:#f4faf5;--ink:#183426;--muted:#65766a;--line:#dceade}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Sans Bengali",sans-serif}
+header{background:linear-gradient(120deg,var(--d),#11964c);color:#fff;padding:16px 5vw}
+.wrap{max-width:1050px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-size:23px;font-weight:900}.brand small{display:block;font-size:11px;letter-spacing:1px}
+nav{display:flex;gap:13px;flex-wrap:wrap}nav a{color:white;text-decoration:none;font-size:14px}
+.hero{padding:28px 0 20px;display:flex;justify-content:space-between;align-items:center;gap:18px}.hero h1{font-size:clamp(27px,5vw,42px);margin:0 0 8px}.hero p{margin:0;color:#e4f6e8}.hero .art{font-size:65px}
+main{max-width:1050px;margin:20px auto;padding:0 5vw}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.search{display:flex;gap:8px;margin:16px 0}.search input{flex:1;min-width:120px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cfe1d1;border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+button{border:0;border-radius:10px;padding:11px 15px;font:inherit;font-weight:700;cursor:pointer;background:var(--g);color:white}button.secondary{background:#e6f3e8;color:var(--d)}button.warn{background:#fff0d2;color:#704900}button:disabled{opacity:.5;cursor:not-allowed}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;margin:15px 0}.hidden{display:none!important}
+h2{font-size:21px;margin:22px 0 12px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.product{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}.photo{height:100px;background:#e8f7e9;display:grid;place-items:center;font-size:48px}.info{padding:12px}.info h3{margin:0 0 5px}.price{font-weight:900;color:var(--g);margin:7px 0}.muted{color:var(--muted);font-size:13px}
+.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.field label{display:block;font-size:13px;font-weight:700;margin:0 0 5px}.field.full{grid-column:1/-1}
+.stat{background:#eff8f0;border-radius:12px;padding:13px}.stat b{display:block;font-size:23px;color:var(--g)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line)}
+.notice{background:#fff8df;border:1px solid #f0dfaa;border-radius:12px;padding:12px;font-size:13px;line-height:1.6}
+footer{text-align:center;background:#073e24;color:#e5f5e8;padding:20px;margin-top:30px;font-size:13px}
+@media(max-width:650px){.grid{grid-template-columns:repeat(2,1fr)}.hero .art{font-size:45px}.formgrid,.grid2{grid-template-columns:1fr}table{font-size:12px}}
+</style></head>
+<body>
+<header><div class="wrap">
+ <div class="top"><div class="brand">🌿 RAKIB AGRI MARKET<small>BUY • SELL • GROW TOGETHER</small></div>
+ <nav><a href="#shop">বাজার</a><a href="#account">অ্যাকাউন্ট</a><a href="#about">সম্পর্কে</a></nav></div>
+ <section class="hero"><div><h1>কৃষিপণ্যের সহজ অনলাইন বাজার</h1><p>কৃষক ও ক্রেতাকে একই জায়গায় যুক্ত করার উদ্যোগ।</p></div><div class="art">🌾 🥬 🥔</div></section>
+</div></header>
+<main>
+<div class="notice"><b>পরীক্ষামূলক ডেমো:</b> এই সংস্করণে অ্যাকাউন্ট, পণ্য ও অর্ডারের তথ্য শুধু এই ব্রাউজার/ডিভাইসে থাকে। এটি নিরাপদ আসল লগইন বা অনলাইন সার্ভার নয়। বাস্তবে চালুর আগে ব্যাকএন্ড, নিরাপত্তা ও পেমেন্ট গেটওয়ে লাগবে।</div>
+
+<section id="account" class="panel">
+ <h2>অ্যাকাউন্ট</h2>
+ <div id="signedOut">
+  <div class="formgrid">
+   <div class="field"><label>আপনার নাম</label><input id="userName" placeholder="নাম লিখুন"></div>
+   <div class="field"><label>আপনার ভূমিকা</label><select id="userRole"><option value="buyer">ক্রেতা</option><option value="farmer">কৃষক / বিক্রেতা</option><option value="admin">অ্যাডমিন (শুধু ডেমো)</option></select></div>
+  </div><p><button onclick="signIn()">ডেমো অ্যাকাউন্টে প্রবেশ</button></p>
+  <small class="muted">এখানে কোনো পাসওয়ার্ড বা আর্থিক তথ্য দেবেন না।</small>
+ </div>
+ <div id="signedIn" class="hidden"><div class="row"><div><b id="welcome"></b><div class="muted" id="roleText"></div></div><button class="secondary" onclick="signOut()">বের হয়ে যান</button></div></div>
+</section>
+
+<section id="farmerPanel" class="panel hidden">
+ <h2>বিক্রেতা প্যানেল — পণ্য যোগ করুন</h2>
+ <div class="formgrid">
+  <div class="field"><label>পণ্যের নাম</label><input id="newName" placeholder="যেমন: আমন ধান"></div>
+  <div class="field"><label>বিভাগ</label><select id="newCategory"><option>ধান ও চাল</option><option>আলু ও সবজি</option><option>ফল</option><option>বীজ ও সার</option><option>অন্যান্য</option></select></div>
+  <div class="field"><label>দাম (টাকা)</label><input id="newPrice" type="number" min="1" placeholder="প্রতি কেজি/মণ"></div>
+  <div class="field"><label>একক</label><select id="newUnit"><option>কেজি</option><option>মণ</option><option>বস্তা</option><option>পিস</option></select></div>
+ </div><p><button onclick="addProduct()">পণ্য প্রকাশ করুন</button></p>
+ <div class="muted">ডেমোতে পণ্যটি এই ডিভাইসের তালিকায় যোগ হবে।</div>
+</section>
+
+<section id="adminPanel" class="panel hidden">
+ <h2>অ্যাডমিন ড্যাশবোর্ড</h2>
+ <div class="grid2">
+  <div class="stat">মোট পণ্য<b id="totalProducts">0</b></div>
+  <div class="stat">ডেমো অর্ডার<b id="totalOrders">0</b></div>
+  <div class="stat">বিক্রির মোট মূল্য<b id="grossSales">৳০</b></div>
+  <div class="stat">১০% কমিশনের হিসাব<b id="commission">৳০</b></div>
+ </div>
+ <p class="muted">কমিশনটি শুধু ডেমো অর্ডারের হিসাব; কোনো টাকা সংগ্রহ বা স্থানান্তর হয় না।</p>
+ <h3>অর্ডার তালিকা</h3><div id="orderTable" class="muted">এখনো কোনো ডেমো অর্ডার নেই।</div>
+</section>
+
+<section id="shop">
+ <div class="search"><input id="search" placeholder="পণ্য খুঁজুন: ধান, আলু, টমেটো"><button onclick="renderProducts()">খুঁজুন</button></div>
+ <h2>কৃষিপণ্যের বাজার</h2><div class="grid" id="productList"></div>
+</section>
+<section id="about"><h2>আমাদের লক্ষ্য</h2><p>কৃষক যেন সহজে পণ্য তুলে ধরতে পারেন এবং ক্রেতা যেন এক জায়গায় বিভিন্ন কৃষিপণ্য খুঁজে পান।</p></section>
+</main><footer>© 2026 RAKIB AGRI MARKET · স্মার্ট কৃষি, সমৃদ্ধ বাংলাদেশ</footer>
+<script>
+const initial=[
+ {id:1,name:'আমন ধান',category:'ধান ও চাল',price:1200,unit:'মণ',seller:'নমুনা কৃষক',emoji:'🌾'},
+ {id:2,name:'দেশি আলু',category:'আলু ও সবজি',price:30,unit:'কেজি',seller:'নমুনা কৃষক',emoji:'🥔'},
+ {id:3,name:'তাজা টমেটো',category:'আলু ও সবজি',price:40,unit:'কেজি',seller:'নমুনা কৃষক',emoji:'🍅'}
+];
+let products=JSON.parse(localStorage.getItem('ram_products')||'null')||initial;
+let orders=JSON.parse(localStorage.getItem('ram_orders')||'[]');
+let user=null;
+function persist(){localStorage.setItem('ram_products',JSON.stringify(products));localStorage.setItem('ram_orders',JSON.stringify(orders))}
+function signIn(){
+ const name=document.getElementById('userName').value.trim(),role=document.getElementById('userRole').value;
+ if(!name){alert('আপনার নাম লিখুন।');return}
+ user={name,role};document.getElementById('signedOut').classList.add('hidden');document.getElementById('signedIn').classList.remove('hidden');
+ document.getElementById('welcome').textContent='স্বাগতম, '+name;document.getElementById('roleText').textContent={buyer:'ক্রেতা',farmer:'কৃষক / বিক্রেতা',admin:'অ্যাডমিন — ডেমো মোড'}[role];
+ document.getElementById('farmerPanel').classList.toggle('hidden',role!=='farmer');document.getElementById('adminPanel').classList.toggle('hidden',role!=='admin');updateAdmin();
+}
+function signOut(){user=null;document.getElementById('signedOut').classList.remove('hidden');document.getElementById('signedIn').classList.add('hidden');document.getElementById('farmerPanel').classList.add('hidden');document.getElementById('adminPanel').classList.add('hidden')}
+function addProduct(){
+ if(!user||user.role!=='farmer')return;
+ const name=document.getElementById('newName').value.trim(),price=Number(document.getElementById('newPrice').value);
+ if(!name||price<=0){alert('পণ্যের নাম ও সঠিক দাম দিন।');return}
+ products.unshift({id:Date.now(),name,category:document.getElementById('newCategory').value,price,unit:document.getElementById('newUnit').value,seller:user.name,emoji:'🌱'});
+ persist();renderProducts();document.getElementById('newName').value='';document.getElementById('newPrice').value='';alert('ডেমো তালিকায় পণ্য যোগ হয়েছে।');
+}
+function buy(id){
+ if(!user||user.role!=='buyer'){alert('অর্ডার করতে আগে ক্রেতা হিসেবে ডেমো অ্যাকাউন্টে প্রবেশ করুন।');return}
+ const p=products.find(x=>x.id===id);if(!p)return;
+ orders.push({id:Date.now(),product:p.name,price:p.price,unit:p.unit,buyer:user.name,seller:p.seller,status:'নতুন'});
+ persist();updateAdmin();alert('ডেমো অর্ডার তৈরি হয়েছে। কোনো টাকা কাটা হয়নি।');
+}
+function renderProducts(){
+ const q=document.getElementById('search').value.trim().toLowerCase();
+ const list=products.filter(p=>(p.name+' '+p.category).toLowerCase().includes(q));
+ document.getElementById('productList').innerHTML=list.map(p=>`<article class="product"><div class="photo">${p.emoji||'🌱'}</div><div class="info"><h3>${escapeHtml(p.name)}</h3><div class="muted">${escapeHtml(p.category)} · বিক্রেতা: ${escapeHtml(p.seller)}</div><div class="price">৳ ${Number(p.price).toLocaleString('bn-BD')} / ${escapeHtml(p.unit)}</div><button onclick="buy(${p.id})">ডেমো অর্ডার করুন</button></div></article>`).join('')||'<p>কোনো পণ্য পাওয়া যায়নি।</p>';
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function updateAdmin(){
+ document.getElementById('totalProducts').textContent=products.length;
+ document.getElementById('totalOrders').textContent=orders.length;
+ const sales=orders.reduce((a,o)=>a+Number(o.price),0);
+ document.getElementById('grossSales').textContent='৳'+sales.toLocaleString('bn-BD');
+ document.getElementById('commission').textContent='৳'+(sales*.1).toLocaleString('bn-BD');
+ document.getElementById('orderTable').innerHTML=orders.length?'<table><tr><th>পণ্য</th><th>ক্রেতা</th><th>বিক্রেতা</th><th>মূল্য</th></tr>'+orders.map(o=>`<tr><td>${escapeHtml(o.product)}</td><td>${escapeHtml(o.buyer)}</td><td>${escapeHtml(o.seller)}</td><td>৳${Number(o.price).toLocaleString('bn-BD')}</td></tr>`).join('')+'</table>':'এখনো কোনো ডেমো অর্ডার নেই।';
+}
+renderProducts();updateAdmin();
+</script></body></html>
